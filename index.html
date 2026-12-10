@@ -71,7 +71,11 @@ input[type=number],select{width:90px;padding:.35rem;border:1px solid #bbb;border
 select{width:auto}
 .bar{height:10px;background:#cbd5e1;border-radius:6px;overflow:hidden;margin:.4rem 0}
 .bar>div{height:100%;background:var(--g);width:0;transition:width .2s}
-.ym{display:flex;gap:.8rem;flex-shrink:0;white-space:nowrap;font-size:.8rem}.ym input{width:64px}
+.experience-row{display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:1rem}
+.ym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:100%;font-size:.75rem;text-align:center}
+.ym span{display:flex;flex-direction:column;align-items:center;gap:.2rem;color:var(--muted)}
+.ym input{width:100%;max-width:70px;text-align:center}
+@media(max-width:560px){.experience-row{grid-template-columns:minmax(0,1fr) 146px;gap:.5rem}.ym{gap:.3rem}.ym input{max-width:62px}}
 .sub{font-weight:600;display:flex;justify-content:space-between}
 .total{position:sticky;bottom:0;background:var(--g);color:#fff;padding:.7rem 1rem;border-radius:10px;font-size:1.1rem;display:flex;justify-content:space-between;margin-bottom:1rem}
 .note{font-size:.8rem;color:var(--muted)}
@@ -132,11 +136,11 @@ footer{font-size:.75rem;color:var(--muted);padding:1rem;text-align:center}
 
 <div data-tab="0">
 <section id="exp"><h2>1. Experiencia docente previa <span class="note">(máx. 5)</span></h2>
-<div class="note">Indica años y meses. Máx. 5 años; no se acumulan servicios simultáneos. Se aplican primero los tramos mejor valorados.</div>
-<label>1.1 Especialidad del cuerpo, centros públicos (1,00/año)<span class="ym"><span><input type="number" min="0" id="publicaEsp-y" value="0" aria-label="Años"> años</span><span><input type="number" min="0" id="publicaEsp-m" value="0" aria-label="Meses"> meses</span></span></label>
-<label>1.3 Otras especialidades de otros cuerpos, centros públicos (0,50/año)<span class="ym"><span><input type="number" min="0" id="publicaOtras-y" value="0" aria-label="Años"> años</span><span><input type="number" min="0" id="publicaOtras-m" value="0" aria-label="Meses"> meses</span></span></label>
-<label>1.5 Mismo nivel educativo, otros centros (0,50/año)<span class="ym"><span><input type="number" min="0" id="privadaMismo-y" value="0" aria-label="Años"> años</span><span><input type="number" min="0" id="privadaMismo-m" value="0" aria-label="Meses"> meses</span></span></label>
-<label>1.7 Distinto nivel educativo, otros centros (0,25/año)<span class="ym"><span><input type="number" min="0" id="privadaDistinto-y" value="0" aria-label="Años"> años</span><span><input type="number" min="0" id="privadaDistinto-m" value="0" aria-label="Meses"> meses</span></span></label>
+<div class="note">Indica el tiempo trabajado en cada subapartado, separado en años y meses. Se computan como máximo 5 años; los servicios simultáneos no se duplican.</div>
+<label class="experience-row"><span>1.1 En la especialidad del cuerpo al que optas, en centros públicos <b>(1 punto/año)</b></span><span class="ym"><span>Años<input type="number" min="0" id="publicaEsp-y" value="0" aria-label="Años, apartado 1.1"></span><span>Meses<input type="number" min="0" id="publicaEsp-m" value="0" aria-label="Meses, apartado 1.1"></span></span></label>
+<label class="experience-row"><span>1.3 En otras especialidades de otros cuerpos, en centros públicos <b>(0,5 puntos/año)</b></span><span class="ym"><span>Años<input type="number" min="0" id="publicaOtras-y" value="0" aria-label="Años, apartado 1.3"></span><span>Meses<input type="number" min="0" id="publicaOtras-m" value="0" aria-label="Meses, apartado 1.3"></span></span></label>
+<label class="experience-row"><span>1.5 En el mismo nivel educativo, en otros centros <b>(0,5 puntos/año)</b></span><span class="ym"><span>Años<input type="number" min="0" id="privadaMismo-y" value="0" aria-label="Años, apartado 1.5"></span><span>Meses<input type="number" min="0" id="privadaMismo-m" value="0" aria-label="Meses, apartado 1.5"></span></span></label>
+<label class="experience-row"><span>1.7 En distinto nivel educativo, en otros centros <b>(0,25 puntos/año)</b></span><span class="ym"><span>Años<input type="number" min="0" id="privadaDistinto-y" value="0" aria-label="Años, apartado 1.7"></span><span>Meses<input type="number" min="0" id="privadaDistinto-m" value="0" aria-label="Meses, apartado 1.7"></span></span></label>
 <div class="sub"><span>Subtotal</span><span id="s-exp">0</span></div><div class="bar"><div id="b-exp"></div></div></section>
 </div>
 
