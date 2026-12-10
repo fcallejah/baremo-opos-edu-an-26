@@ -11,6 +11,8 @@ assert.strictEqual(B.expediente(5.9), 0);
 near(B.formacion({ nota: 9, doctorado: true, masteres: 2, titulos2ciclo: 3 }), 5);
 near(B.otros({ oposiciones: 5, competencia: 'B2', horasRecibidas: 65 }), 2);
 near(B.otros({ competencia: 'A2', horasRecibidas: 59 }), 0.5);
+near(B.otros({ horasRecibidas: 20, horasImpartidas: 20 }), 0.2);
+near(B.otros({ horasRecibidas: 300 }), 2);
 assert.strictEqual(B.penalizacionOrtografia(3), 2.5);
 assert.strictEqual(B.penalizacionOrtografia(5), 10);
 const g = B.global(B.prueba1(6, 6), B.prueba2(6, 6), 6);

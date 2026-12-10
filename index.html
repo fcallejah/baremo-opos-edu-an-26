@@ -4,18 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Baremo Oposiciones Educación Andalucía 2026</title>
-<meta name="description" content="Calculadora de la fase de concurso (méritos) de las oposiciones docentes de Andalucía 2026 (BOJA nº 38, 25-02-2026).">
-<meta name="theme-color" content="#007849">
+<meta name="description" content="Calculadora de la fase de concurso (méritos) de las oposiciones docentes de Andalucía 2026 (BOJA n.º 38, 25-02-2026).">
+<meta name="theme-color" content="#b54a00">
+<link rel="icon" type="image/jpeg" href="./logo-sindicato.jpg">
 <style>
-:root{--g:#007849;--gd:#00623b;--bg:#f4f6f5;--t:#1f2d27;--card:#fff;--line:#eee;--muted:#666;--inp:#fff}
+:root{--g:#a13d00;--gradient:linear-gradient(110deg,#a23d00 0%,#bb4a00 100%);--bg:#fff8f1;--t:#30251f;--card:#fff;--line:#eee3da;--muted:#665d57;--inp:#fff}
 html.dark{--bg:#111827;--t:#f3f4f6;--card:#1f2937;--line:#374151;--muted:#9ca3af;--inp:#374151}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.4}
 html.landing-open,html.landing-open body{overflow:hidden}
 .hidden{display:none!important}
 
-#landing{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:hidden;background:linear-gradient(135deg,#f0fdf4,#d1fae5)}
-html.dark #landing{background:linear-gradient(135deg,#064e3b,#022c22)}
+#landing{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:hidden;background:linear-gradient(135deg,#fff5db 0%,#ffddb2 55%,#ffa83d 100%)}
+html.dark #landing{background:linear-gradient(135deg,#3b2111 0%,#683011 55%,#853800 100%)}
 .waves{position:absolute;inset:0;pointer-events:none}
 .wave{position:absolute;left:-15%;width:130%;height:66vh;bottom:-10vh;animation:rise 11s ease-in-out infinite alternate}
 .wave:nth-child(1){opacity:.34;animation-duration:13s}
@@ -27,7 +28,7 @@ html.dark .wave{opacity:.3}
 @media (prefers-reduced-motion:reduce){.wave{animation:none}}
 .lcard{position:relative;z-index:1;background:var(--card);max-width:32rem;width:100%;max-height:calc(100% - 2rem);overflow-y:auto;border-radius:1rem;box-shadow:0 20px 40px #0003;padding:2rem;text-align:center;border:1px solid var(--line);scrollbar-width:none}
 .lcard::-webkit-scrollbar{display:none}
-.logo{width:5rem;height:5rem;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;box-shadow:0 6px 14px #0003}
+.logo{display:block;width:6rem;height:6rem;border-radius:50%;margin:0 auto 1.2rem;box-shadow:0 6px 14px #0003}
 .lcard h1{font-size:1.7rem;margin:0 0 .3rem}
 .lcard .sub2{color:var(--muted);margin:0 0 .6rem}
 .pill{display:inline-block;font-size:.75rem;font-weight:600;background:var(--line);border-radius:999px;padding:.25rem .8rem;margin-bottom:1rem}
@@ -35,21 +36,41 @@ html.dark .wave{opacity:.3}
 html.dark .alert{background:#422006;color:#fde68a}
 .alert b{text-transform:uppercase;display:block;font-size:1rem;margin-bottom:.2rem}
 .linkbtn{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem;border:2px solid #2c3e5033;border-radius:12px;color:var(--t);text-decoration:none;font-weight:600;font-size:.85rem;margin-bottom:.8rem}
+.affiliate{display:inline-flex;align-items:center;justify-content:center;background:var(--gradient);color:#fff;text-decoration:none;border:0;border-radius:8px;padding:.5rem .75rem;font-size:.85rem;font-weight:700;white-space:nowrap}
+.affiliate:hover{filter:brightness(.88)}
+.landing-affiliate{display:flex;gap:.55rem;margin-bottom:.8rem;padding:.8rem 1rem;border:1px solid #e78a00;border-radius:12px;background:linear-gradient(110deg,#ffdc70,#ff9f20);color:#542400;box-shadow:0 4px 12px #da750033;font-size:1rem;white-space:normal;transition:transform .2s,box-shadow .2s}
+.landing-affiliate:hover{filter:none;transform:translateY(-2px);box-shadow:0 6px 16px #da750055}
+.landing-affiliate svg{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){.landing-affiliate{transition:none}.landing-affiliate:hover{transform:none}}
 .enter{position:sticky;bottom:0;background:var(--card);padding:.6rem 0;margin-bottom:.6rem}
 .btn{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:.8rem 1.2rem}
-.primary{background:var(--g);color:#fff}.primary:hover{background:var(--gd)}
+.primary{background:var(--gradient);color:#fff}.primary:hover{filter:brightness(.88)}
 .gray{background:#e5e7eb;color:#1f2937}
 html.dark .gray{background:#374151;color:#f3f4f6}
 .enter .btn{width:100%}
 .credits{font-size:.75rem;color:var(--muted)}
 .credits a{color:inherit}
+.contact-links{margin:1rem 0;padding:.85rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.8rem}
+.contact-links p{margin:.35rem 0}
+.contact-links a{color:var(--g);font-weight:600}
+html.dark .contact-links a{color:#ffbd80}
+.whatsapp-icon{display:inline-block;width:1.15rem;height:1.15rem;vertical-align:middle;color:#168443}
+html.dark .whatsapp-icon{color:#74d99a}
+.social-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.social-links a{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border:1px solid var(--line);border-radius:50%;background:var(--card);text-decoration:none;font-size:1.2rem;font-weight:700}
+.social-links a:hover{background:var(--line)}
+.social-links a:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.social-links svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.8}
 
 #app{opacity:0;transition:opacity .5s;min-height:100vh;display:flex;flex-direction:column}
 #app.show{opacity:1}
-.top{position:sticky;top:0;z-index:40;background:var(--card);box-shadow:0 1px 3px #0002}
+.top{position:sticky;top:0;z-index:40;background:var(--card);box-shadow:0 1px 3px #0002;border-top:4px solid transparent;border-image:linear-gradient(90deg,#ffcc35,#ff8c00,#b54300) 1}
 .top .row{max-width:860px;margin:0 auto;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.brand img{width:42px;height:42px;border-radius:50%;flex:none}
 .top h1{margin:0;font-size:.95rem}
 .top small{display:block;color:var(--g);font-weight:600;font-size:.7rem}
+html.dark .top small{color:#ffbd80}
 .icons{display:flex;gap:.5rem;align-items:center}
 .ib{display:inline-flex;align-items:center;gap:.35rem;border:1px solid #bbb;background:var(--card);color:var(--t);border-radius:6px;padding:.35rem;cursor:pointer;font-size:.75rem;font-weight:600}
 .ib:hover{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
@@ -60,30 +81,69 @@ html.dark .ib.dk{background:#fff;color:#111}
 @media(max-width:560px){.ib span{display:none}.top h1{font-size:.8rem}}
 .tabs{max-width:860px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:1;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:.7rem 1rem;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
-.tabs button[aria-current=page]{color:var(--g);border-color:var(--g)}
-html.dark .tabs button[aria-current=page]{color:#34d399;border-color:#34d399}
+.tabs button[aria-current=page]{color:var(--g);border-image:linear-gradient(90deg,#ff8c00,#b54300) 1}
+html.dark .tabs button[aria-current=page]{color:#ffbd80}
 main{max-width:860px;width:100%;margin:0 auto;padding:1rem;flex:1}
 section{background:var(--card);border-radius:10px;padding:1rem;margin-bottom:1rem;box-shadow:0 1px 3px #0002}
 h2{margin:0 0 .5rem;font-size:1.1rem;color:var(--g)}
-html.dark h2{color:#34d399}
+html.dark h2{color:#ffbd80}
 label{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.35rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.penalty-warning{color:#b42318;font-weight:600}
+html.dark .penalty-warning{color:#ffb4a9}
 input[type=number],select{width:90px;padding:.35rem;border:1px solid #bbb;border-radius:6px;font-size:1rem;background:var(--inp);color:var(--t)}
 select{width:auto}
 .bar{height:10px;background:#cbd5e1;border-radius:6px;overflow:hidden;margin:.4rem 0}
-.bar>div{height:100%;background:var(--g);width:0;transition:width .2s}
-.experience-row{display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:1rem}
+.bar>div{height:100%;background:linear-gradient(90deg,#b54300,#ff8c00);width:0;transition:width .2s}
+.group-card,.experience-row{border:1px solid #f1d8c6;border-radius:12px;background:#fffaf6;box-shadow:0 2px 6px #7f38000b}
+html.dark .group-card,html.dark .experience-row{border-color:#634331;background:#292d35}
+.group-card{padding:.8rem 1rem;margin:.75rem 0}
+.group-card h3{margin:0 0 .4rem;color:var(--g);font-size:.95rem}
+html.dark .group-card h3{color:#ffbd80}
+.group-card label:last-child{border-bottom:0}
+.language-warning{margin:.75rem 0;padding:.75rem;border-left:4px solid #c52222;border-radius:4px;background:#fff0f0;color:#8f1717;font-size:.86rem}
+html.dark .language-warning{background:#481d1d;color:#ffcaca}
+.language-manager{margin:0;padding:0;border:0;min-width:0}
+#eoi-manager{padding-top:.4rem}
+.language-choice{padding:.8rem;margin:.75rem 0;border:1px solid var(--line);border-radius:10px}
+.language-controls{display:grid;grid-template-columns:1fr .75fr 2fr;gap:.65rem}
+.eoi-controls{grid-template-columns:1fr 1.4fr}
+.language-controls label{display:block;min-width:0;padding:0;border:0;font-weight:600;font-size:.8rem}
+.language-controls select{display:block;width:100%;min-width:0;margin-top:.3rem;font-weight:400;font-size:.9rem}
+.language-choice .eoi-check{gap:.5rem;padding:.65rem 0 0;border:0;justify-content:flex-start;font-size:.82rem}
+.language-choice .eoi-check select{flex:none}
+.language-remove{margin-top:.65rem;background:none;border:0;color:#a02818;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+html.dark .language-remove{color:#ffb6a8}
+.language-add{padding:.55rem .8rem;font-size:.85rem}
+.language-manager:disabled{opacity:.6}
+@media(max-width:600px){.language-controls{grid-template-columns:1fr 1fr}.language-controls:not(.eoi-controls) label:last-child{grid-column:1 / -1}}
+.experience-row{display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:1rem;padding:.8rem 1rem;margin:.75rem 0}
 .ym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:100%;font-size:.75rem;text-align:center}
-.ym span{display:flex;flex-direction:column;align-items:center;gap:.2rem;color:var(--muted)}
+.ym label{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:0;border:0;color:var(--muted);font-size:inherit}
 .ym input{width:100%;max-width:70px;text-align:center}
 @media(max-width:560px){.experience-row{grid-template-columns:minmax(0,1fr) 146px;gap:.5rem}.ym{gap:.3rem}.ym input{max-width:62px}}
-.sub{font-weight:600;display:flex;justify-content:space-between}
-.total{position:sticky;bottom:0;background:var(--g);color:#fff;padding:.7rem 1rem;border-radius:10px;font-size:1.1rem;display:flex;justify-content:space-between;margin-bottom:1rem}
+.sub{font-weight:600;display:flex;justify-content:space-between;gap:.5rem}
+.summary-value{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.4rem}
+.max-badge{border-radius:999px;background:#ffedc8;color:#7a3300;padding:.2rem .55rem;font-size:.72rem;font-weight:700;white-space:nowrap}
+html.dark .max-badge{background:#713c1c;color:#ffe1b3}
+.total .max-badge{background:#ffdf8a;color:#542400}
+.total{position:sticky;bottom:0;background:var(--gradient);color:#fff;padding:.7rem 1rem;border-radius:10px;font-size:1.1rem;margin-bottom:1rem}
+.total-row{display:flex;justify-content:space-between;gap:.5rem}
+.total-progress{height:8px;margin-top:.5rem;border-radius:6px;overflow:hidden;background:#ffffff55}
+.total-progress>div{height:100%;width:0;background:#ffdc66;border-radius:inherit;transition:width .2s}
 .note{font-size:.8rem;color:var(--muted)}
 .warn{background:#fff6c8;color:#5c4a00;border-left:4px solid #e0b400;padding:.5rem;font-size:.85rem;margin:.5rem 0}
+.info-box{display:flex;align-items:flex-start;gap:.65rem;background:#edf6ff;color:#174a76;border-left:4px solid #3986c9;border-radius:6px;padding:.7rem .8rem;font-size:.85rem;margin:.7rem 0}
+.info-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.25rem;height:1.25rem;border-radius:50%;background:#286ba4;color:#fff;font-weight:700;font-size:.8rem}
+.info-box a{color:inherit;font-weight:600}
+html.dark .info-box{background:#172d42;color:#c5e3ff;border-color:#76b9f1}
+html.dark .info-icon{background:#76b9f1;color:#10273b}
 .res{font-size:1.05rem;font-weight:600;margin-top:.6rem}
+.merits-result{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:1rem;padding:.8rem 1rem;border:1px solid #f1c49d;border-radius:10px;background:#fff2e5;color:#793400;font-weight:700}
+html.dark .merits-result{border-color:#915329;background:#4b2d1f;color:#ffd9b5}
 .nav{display:flex;justify-content:flex-end;gap:.7rem;margin:1.2rem 0}
 .nav .btn{display:inline-flex;align-items:center;gap:.4rem;font-weight:600}
 footer{font-size:.75rem;color:var(--muted);padding:1rem;text-align:center}
+footer .contact-links{max-width:38rem;margin:1rem auto 0}
 
 #reset{position:fixed;inset:0;z-index:60;background:#0008;display:none;align-items:center;justify-content:center;padding:1rem}
 #reset.open{display:flex}
@@ -97,21 +157,33 @@ footer{font-size:.75rem;color:var(--muted);padding:1rem;text-align:center}
 
 <div id="landing">
   <div class="waves" aria-hidden="true">
-    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#86efac" d="M0 250 C180 180 300 310 480 250 S780 190 960 250 S1260 320 1440 240 L1440 1200 L0 1200 Z"/></svg>
-    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#6ee7b7" d="M0 320 C160 390 330 250 500 320 S820 400 990 310 S1280 250 1440 330 L1440 1200 L0 1200 Z"/></svg>
-    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#4ade80" d="M0 400 C180 330 330 470 520 400 S830 330 1010 410 S1280 470 1440 390 L1440 1200 L0 1200 Z"/></svg>
-    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#22c55e" d="M0 475 C180 420 340 520 520 470 S830 410 1010 475 S1280 530 1440 465 L1440 1200 L0 1200 Z"/></svg>
+    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#ffe071" d="M0 250 C180 180 300 310 480 250 S780 190 960 250 S1260 320 1440 240 L1440 1200 L0 1200 Z"/></svg>
+    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#ffb74d" d="M0 320 C160 390 330 250 500 320 S820 400 990 310 S1280 250 1440 330 L1440 1200 L0 1200 Z"/></svg>
+    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#ffc16b" d="M0 400 C180 330 330 470 520 400 S830 330 1010 410 S1280 470 1440 390 L1440 1200 L0 1200 Z"/></svg>
+    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#ff8c00" d="M0 475 C180 420 340 520 520 470 S830 410 1010 475 S1280 530 1440 465 L1440 1200 L0 1200 Z"/></svg>
   </div>
   <div class="lcard">
     <button class="ib dk" onclick="toggleDark()" title="Cambiar modo diurno/nocturno" aria-label="Cambiar modo diurno/nocturno" style="position:absolute;top:.7rem;right:.7rem">🌓</button>
-    <div class="logo"><svg width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+    <img class="logo" src="./logo-sindicato.jpg" alt="Logotipo de Docentes x la Pública" width="218" height="218">
     <h1>Baremo Oposiciones Educación Andalucía 2026</h1>
     <p class="sub2">Fase de concurso (méritos) · Cuerpos docentes</p>
     <p class="pill">📍 Junta de Andalucía · Consejería de Educación</p>
     <div class="alert"><b>⚠ ¡Atención!</b>Registrar un baremo aquí no quiere decir validación: todo mérito debe ser aprobado por la comisión baremadora. Esto es solo una herramienta indicativa.</div>
-    <a class="linkbtn" href="https://www.juntadeandalucia.es/boja/2026/38/c01/BOJA26-203801-00120-2586-01_00333808.pdf" target="_blank" rel="noopener noreferrer">📄 BOJA nº 38 (25-02-2026) ↗</a>
+    <a class="linkbtn" href="https://www.juntadeandalucia.es/boja/2026/38/c01/BOJA26-203801-00120-2586-01_00333808.pdf" target="_blank" rel="noopener noreferrer">📄 BOJA n.º 38 (25-02-2026) ↗</a>
+    <a class="affiliate landing-affiliate" href="https://www.docentesxlapublica.com/afiliate/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19v-1a6 6 0 0 1 12 0v1M18 9v6m-3-3h6"/></svg>¡Afíliate a Docentes x la Pública! <span aria-hidden="true">↗</span></a>
     <div class="enter"><button class="btn primary" onclick="closeLanding()">Entendido, acceder a la calculadora</button></div>
-    <p class="credits">Inspirada en la Calculadora de Traslados CGT<br>Creada por fcallejah con mucho cariño desde Cuevas Bajas (Málaga)<br>🥕 💜 🫒 🏞️</p>
+    <p class="credits">Inspirada en la <a href="https://rbuegon523.github.io/calculadoraCGT/" target="_blank" rel="noopener noreferrer">Calculadora de Traslados de MaestroRafa</a></p>
+    <div class="contact-links">
+      <p><a href="https://www.docentesxlapublica.com/" target="_blank" rel="noopener noreferrer">Docentes x la Pública</a></p>
+      <p><svg class="whatsapp-icon" viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.4-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.7c.3-.3.7-.3.9.1l1 1.8c.1.3.1.5-.1.7l-.7.8c.7 1.4 1.8 2.5 3.2 3.2l.8-.7c.2-.2.5-.2.7-.1l1.8 1c.4.2.4.6.1.9l-.7.7c-.4.4-1 .5-1.6.3a11 11 0 0 1-6.3-6.3c-.2-.6-.1-1.2.3-1.6z" fill="currentColor"/></svg> <a href="https://wa.me/34638920494" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 638 92 04 94">638 92 04 94</a> · <a href="https://wa.me/34623009873" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 623 00 98 73">623 00 98 73</a> · <a href="https://wa.me/34623191885" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 623 19 18 85">623 19 18 85</a></p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/docentesxlapublica/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/docentesxlapublica" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><span aria-hidden="true">f</span></a>
+        <a href="https://twitter.com/docentesxpublic" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><span aria-hidden="true">𝕏</span></a>
+        <a href="https://www.youtube.com/@SindicatoDxP" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.tiktok.com/@docentesxlapublica" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      </div>
+    </div>
     <a class="credits" href="https://github.com/fcallejah/baremo-opos-edu-an-26" target="_blank" rel="noopener noreferrer">github.com/fcallejah/baremo-opos-edu-an-26</a>
   </div>
 </div>
@@ -119,8 +191,9 @@ footer{font-size:.75rem;color:var(--muted);padding:1rem;text-align:center}
 <div id="app">
   <header class="top">
     <div class="row">
-      <div><h1>Baremo Oposiciones Educación And. 2026</h1><small>Fase de concurso · BOJA nº 38</small></div>
+      <div class="brand"><img src="./logo-sindicato.jpg" alt="Docentes x la Pública" width="42" height="42"><div><h1>Baremo Oposiciones Educación And. 2026</h1><small>Fase de concurso · BOJA n.º 38</small></div></div>
       <div class="icons">
+        <a class="affiliate" href="https://www.docentesxlapublica.com/afiliate/" target="_blank" rel="noopener noreferrer">¡Afíliate!</a>
         <button class="ib dk" onclick="toggleDark()" title="Cambiar modo diurno/nocturno" aria-label="Cambiar modo diurno/nocturno">🌓</button>
         <button class="ib" onclick="openReset()" title="Borrar puntuación" aria-label="Borrar puntuación">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 20h16"/><g transform="rotate(-42 12 10)"><rect x="8" y="3" width="8" height="14" rx="1.5" stroke-width="1.8"/><path stroke-linecap="round" stroke-width="1.5" d="M8.5 12h7"/></g></svg>
@@ -137,59 +210,92 @@ footer{font-size:.75rem;color:var(--muted);padding:1rem;text-align:center}
 <div data-tab="0">
 <section id="exp"><h2>1. Experiencia docente previa <span class="note">(máx. 5)</span></h2>
 <div class="note">Indica el tiempo trabajado en cada subapartado, separado en años y meses. Se computan como máximo 5 años; los servicios simultáneos no se duplican.</div>
-<label class="experience-row"><span>1.1 En la especialidad del cuerpo al que optas, en centros públicos <b>(1 punto/año)</b></span><span class="ym"><span>Años<input type="number" min="0" id="publicaEsp-y" value="0" aria-label="Años, apartado 1.1"></span><span>Meses<input type="number" min="0" id="publicaEsp-m" value="0" aria-label="Meses, apartado 1.1"></span></span></label>
-<label class="experience-row"><span>1.3 En otras especialidades de otros cuerpos, en centros públicos <b>(0,5 puntos/año)</b></span><span class="ym"><span>Años<input type="number" min="0" id="publicaOtras-y" value="0" aria-label="Años, apartado 1.3"></span><span>Meses<input type="number" min="0" id="publicaOtras-m" value="0" aria-label="Meses, apartado 1.3"></span></span></label>
-<label class="experience-row"><span>1.5 En el mismo nivel educativo, en otros centros <b>(0,5 puntos/año)</b></span><span class="ym"><span>Años<input type="number" min="0" id="privadaMismo-y" value="0" aria-label="Años, apartado 1.5"></span><span>Meses<input type="number" min="0" id="privadaMismo-m" value="0" aria-label="Meses, apartado 1.5"></span></span></label>
-<label class="experience-row"><span>1.7 En distinto nivel educativo, en otros centros <b>(0,25 puntos/año)</b></span><span class="ym"><span>Años<input type="number" min="0" id="privadaDistinto-y" value="0" aria-label="Años, apartado 1.7"></span><span>Meses<input type="number" min="0" id="privadaDistinto-m" value="0" aria-label="Meses, apartado 1.7"></span></span></label>
-<div class="sub"><span>Subtotal</span><span id="s-exp">0</span></div><div class="bar"><div id="b-exp"></div></div></section>
+<div class="experience-row"><span>1.1 / 1.2 En la especialidad del cuerpo al que optas, en centros públicos <b>(1 punto/año)</b></span><span class="ym"><label><span>Años</span><input type="number" min="0" id="publicaEsp-y" value="0" aria-label="Años, apartado 1.1"></label><label><span>Meses</span><input type="number" min="0" id="publicaEsp-m" value="0" aria-label="Meses, apartado 1.2"></label></span></div>
+<div class="experience-row"><span>1.3 / 1.4 En otras especialidades de otros cuerpos, en centros públicos <b>(0,5 puntos/año)</b></span><span class="ym"><label><span>Años</span><input type="number" min="0" id="publicaOtras-y" value="0" aria-label="Años, apartado 1.3"></label><label><span>Meses</span><input type="number" min="0" id="publicaOtras-m" value="0" aria-label="Meses, apartado 1.4"></label></span></div>
+<div class="experience-row"><span>1.5 / 1.6 En el mismo nivel educativo, en otros centros (privados, incluidos concertados) <b>(0,5 puntos/año)</b></span><span class="ym"><label><span>Años</span><input type="number" min="0" id="privadaMismo-y" value="0" aria-label="Años, apartado 1.5"></label><label><span>Meses</span><input type="number" min="0" id="privadaMismo-m" value="0" aria-label="Meses, apartado 1.6"></label></span></div>
+<div class="experience-row"><span>1.7 / 1.8 En distinto nivel educativo, en otros centros (privados, incluidos concertados) <b>(0,25 puntos/año)</b></span><span class="ym"><label><span>Años</span><input type="number" min="0" id="privadaDistinto-y" value="0" aria-label="Años, apartado 1.7"></label><label><span>Meses</span><input type="number" min="0" id="privadaDistinto-m" value="0" aria-label="Meses, apartado 1.8"></label></span></div>
+<div class="sub"><span>Subtotal en el apartado 1</span><span class="summary-value"><span id="s-exp">0</span><span aria-live="polite"><span id="max-exp" class="max-badge hidden">Máximo alcanzado</span></span></span></div><div class="bar"><div id="b-exp"></div></div></section>
 </div>
 
 <div data-tab="1">
 <section id="for"><h2>2. Formación académica <span class="note">(máx. 5)</span></h2>
+<div class="group-card"><h3>2.1 Expediente académico</h3>
 <label>2.1 Nota media del título de ingreso<span><input type="number" step="0.01" min="0" id="nota" value="0"> <select id="escala"><option value="10">0–10</option><option value="4">0–4</option></select></span></label>
+</div>
+<div class="group-card"><h3>2.2 Posgrados, doctorado y premios</h3>
 <label>2.2.1 Doctorado<select id="doctorado"><option value="0">No</option><option value="1">Sí (1,00)</option></select></label>
 <label>2.2.2 Másteres oficiales / DEA / suficiencia investigadora (1,00 c/u)<input type="number" min="0" id="masteres" value="0"></label>
 <label>2.2.3 Premio extraordinario de doctorado<select id="premioDoctorado"><option value="0">No</option><option value="1">Sí (0,50)</option></select></label>
+</div>
+<div class="group-card"><h3>2.3 Otras titulaciones universitarias</h3>
 <label>2.3.1 Titulaciones de 1.er ciclo (1,00 c/u)<input type="number" min="0" id="titulos1ciclo" value="0"></label>
 <label>2.3.2 Titulaciones de 2.º ciclo / Grado (1,00 c/u)<input type="number" min="0" id="titulos2ciclo" value="0"></label>
+</div>
+<div class="group-card"><h3>2.4 Enseñanzas de régimen especial y formación profesional</h3>
 <label>2.4.1 Título profesional de Música/Danza, grado medio (0,50)<input type="number" min="0" id="musicaDanza" value="0"></label>
-<label>2.4.2 Certificado nivel avanzado/C1/C2 EOI (0,50 por idioma)<input type="number" min="0" id="idiomasEOI" value="0"></label>
+<div class="group-card">
+<h3>2.4.2 Idiomas de la Escuela Oficial de Idiomas (EOI)</h3>
+<div id="eoi-anteriores" class="language-warning hidden">
+  <label>Idiomas EOI guardados antes del selector: <input type="number" min="0" step="1" id="idiomasEOI" value="0"></label>
+  Se conserva este número y su puntuación. Para seleccionar los idiomas concretos, ponlo a 0 y vuelve a introducirlos.
+</div>
+<p class="language-warning hidden" id="eoi-anexo-anterior">Para seleccionar idiomas EOI, revisa primero el número antiguo sin identificar del apartado 2.5, para evitar duplicidades.</p>
+<fieldset class="language-manager" id="eoi-manager" aria-label="Certificados de idiomas EOI">
+  <div id="eoi-rows"></div>
+  <button type="button" class="btn primary language-add" id="add-eoi">＋ Añadir idioma EOI</button>
+</fieldset>
+<p class="note" id="eoi-summary" aria-live="polite"></p>
+</div>
 <label>2.4.3 Técnico Superior Artes Plásticas (0,20)<input type="number" min="0" id="tsArtes" value="0"></label>
 <label>2.4.4 Técnico Superior FP (0,20)<input type="number" min="0" id="tsFP" value="0"></label>
 <label>2.4.5 Técnico Deportivo Superior (0,20)<input type="number" min="0" id="tsDeportivo" value="0"></label>
-<label>2.5 Idiomas C1/C2 Anexo VI (0,50 por idioma; incompatible con 2.4.2 del mismo idioma)<input type="number" min="0" id="idiomasAnexoVI" value="0"></label>
-<div class="sub"><span>Subtotal</span><span id="s-form">0</span></div><div class="bar"><div id="b-form"></div></div></section>
+</div>
+<div class="group-card"><h3>2.5 Idiomas</h3>
+<div class="language-warning"><strong>¡Ojo!</strong> Si tu certificado no figura en el anexo VI, no puntúa en el apartado 2.5. Por ejemplo, Aptis ESOL General C1 no aparece en esa lista; Aptis ESOL Advanced sí figura si cumple las puntuaciones indicadas. Los certificados EOI se valoran aparte en 2.4.2.</div>
+<div id="idiomas-anteriores" class="language-warning hidden">
+  <label>Certificados guardados antes del selector: <input type="number" min="0" step="1" id="idiomasAnexoVI" value="0"></label>
+  Se conserva este número y su puntuación. Para seleccionar los certificados concretos, ponlo a 0 y vuelve a introducirlos; así no se cuentan dos veces.
+</div>
+<fieldset class="language-manager" id="language-manager" aria-label="Certificados del anexo VI">
+  <div id="language-rows"></div>
+  <button type="button" class="btn primary language-add" id="add-language">＋ Añadir certificado</button>
+</fieldset>
+<p class="note" id="language-summary" aria-live="polite"></p>
+</div>
+<div class="sub"><span>Subtotal en el apartado 2</span><span class="summary-value"><span id="s-form">0</span><span aria-live="polite"><span id="max-form" class="max-badge hidden">Máximo alcanzado</span></span></span></div><div class="bar"><div id="b-form"></div></div></section>
 </div>
 
 <div data-tab="2">
 <section id="otr"><h2>3. Otros méritos <span class="note">(máx. 2)</span></h2>
 <label>3.1 Procedimientos selectivos superados desde 2012, misma especialidad (0,50 c/u, máx. 2)<input type="number" min="0" id="oposiciones" value="0"></label>
+<div class="info-box"><span class="info-icon" aria-hidden="true">i</span><div><strong>3.2 Cursos:</strong> se suman las horas superadas e impartidas (mínimo 20 h por curso). Cada 30 h suman 0,20 puntos; con 300 h se alcanza el máximo de 2 puntos del apartado 3, compartido con otros méritos. La calculadora no comprueba fechas ni certificados. <a href="https://www.juntadeandalucia.es/boja/2026/38/c01/BOJA26-203801-00120-2586-01_00333808.pdf#page=67" target="_blank" rel="noopener noreferrer">Consultar BOJA</a>.</div></div>
 <label>3.2.1 Horas de cursos superados (0,20 por 30 h)<input type="number" min="0" id="horasRecibidas" value="0"></label>
 <label>3.2.2 Horas de cursos impartidos (0,20 por 30 h)<input type="number" min="0" id="horasImpartidas" value="0"></label>
 <label>3.3.1 Cursos académicos en grupos de trabajo/proyectos (0,20)<input type="number" min="0" id="gruposTrabajo" value="0"></label>
 <label>3.3.2 Cursos académicos de coordinación (0,50)<input type="number" min="0" id="coordinaciones" value="0"></label>
 <label>3.4 Méritos artísticos <span class="note">(solo Música PES y Cuerpo 594): suma de puntos</span><input type="number" step="0.05" min="0" id="artisticos" value="0"></label>
 <label>3.5 Méritos deportivos <span class="note">(solo Educación Física): suma de puntos</span><input type="number" step="0.1" min="0" id="deportivos" value="0"></label>
-<label>3.6 Competencia digital (solo el nivel más alto)<select id="competencia"><option value="none">Ninguna</option><option value="A1">A1 (0,15)</option><option value="A2">A2 (0,30)</option><option value="B1">B1 (0,45)</option><option value="B2">B2 o superior (0,60)</option></select></label>
-<div class="sub"><span>Subtotal</span><span id="s-otr">0</span></div><div class="bar"><div id="b-otr"></div></div></section>
+<label>3.6 Competencia digital (solo el nivel más alto)<select id="competencia"><option value="none">Ninguna</option><option value="A1">A1 de CDD (0,15)</option><option value="A2">A2 de CDD (0,30)</option><option value="B1">B1 de CDD (0,45)</option><option value="B2">B2 de CDD o superior (0,60)</option></select></label>
+<div class="sub"><span>Subtotal en el apartado 3</span><span class="summary-value"><span id="s-otr">0</span><span aria-live="polite"><span id="max-otr" class="max-badge hidden">Máximo alcanzado</span></span></span></div><div class="bar"><div id="b-otr"></div></div></section>
 </div>
 
 <div data-tab="3">
 <section><h2>Estimación de la nota final</h2>
-<div class="note">Peso: 2/3 oposición + 1/3 méritos (bases 8.1 y 9.1). Prueba 1: parte A (práctica) y B (tema), mínimo 2,5 cada una. Prueba 2: programación 30 % y unidad didáctica 70 %, mínimo 2,5 cada una. Ambas pruebas ≥ 5.</div>
+<div class="note">Peso: 2/3 oposición + 1/3 méritos. Prueba 1: parte A (práctica) y B (tema), mínimo 2,5 cada una. Prueba 2: programación 30 % y unidad didáctica 70 %, mínimo 2,5 cada una. Ambas pruebas ≥ 5.</div>
 <label>Prueba 1 – Parte A<input type="number" step="0.01" min="0" max="10" id="p1a" value="0"></label>
 <label>Prueba 1 – Parte B<input type="number" step="0.01" min="0" max="10" id="p1b" value="0"></label>
-<label>Faltas de ortografía distintas (Anexo VII)<input type="number" min="0" id="faltas" value="0"></label>
+<label class="penalty-warning">Faltas de ortografía distintas (Anexo VII)<input type="number" min="0" id="faltas" value="0"></label>
 <label>Prueba 2 – Programación (incl. defensa)<input type="number" step="0.01" min="0" max="10" id="p2a" value="0"></label>
 <label>Prueba 2 – Unidad didáctica<input type="number" step="0.01" min="0" max="10" id="p2b" value="0"></label>
-<label>Penalizaciones Anexo VIII (programación)<input type="number" step="0.5" min="0" id="penProg" value="0"></label>
+<label class="penalty-warning">Penalizaciones Anexo VIII (programación)<input type="number" step="0.5" min="0" id="penProg" value="0"></label>
+<div class="merits-result"><span>Fase de méritos</span><output id="meritos-ponderados" aria-live="polite"></output></div>
 <div class="res" id="final"></div></section>
 </div>
 
-<div class="total"><span>Total méritos (máx. 10)</span><span id="total">0,0000</span></div>
+<div class="total"><div class="total-row"><span>Total méritos (máx. 10)</span><span class="summary-value"><span id="total">0,0000</span><span aria-live="polite"><span id="max-total" class="max-badge hidden">Máximo alcanzado</span></span></span></div><div class="total-progress" id="total-progress" role="progressbar" aria-label="Total de méritos" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="b-total"></div></div></div>
 <div class="nav" id="navbtns"></div>
 </main>
-<footer>Herramienta orientativa no oficial. Fuente: <a href="https://www.juntadeandalucia.es/boja/2026/38/c01/BOJA26-203801-00120-2586-01_00333808.pdf">BOJA nº 38 (25-02-2026)</a>. Comprueba siempre la baremación oficial.</footer>
+<footer>Herramienta orientativa no oficial. Fuente: <a href="https://www.juntadeandalucia.es/boja/2026/38/c01/BOJA26-203801-00120-2586-01_00333808.pdf">BOJA n.º 38 (25-02-2026)</a>. Comprueba siempre la baremación oficial.<div id="footer-contact"></div></footer>
 </div>
 
 <div id="reset" role="dialog" aria-modal="true" aria-labelledby="reset-title" onclick="if(event.target===this)closeReset()">
@@ -200,48 +306,158 @@ footer{font-size:.75rem;color:var(--muted);padding:1rem;text-align:center}
   </div>
 </div>
 
-<script src="score.js"></script>
+<script src="score.js?v=2"></script>
+<script src="certificados.js?v=2"></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = v => v.toFixed(4).replace('.', ',');
 const num = id => parseFloat($(id).value) || 0;
 const KEY = 'baremo-opos-edu-an-26';
 const TABS = ['1. Experiencia', '2. Formación', '3. Otros méritos', 'Nota final'];
+const NOMBRES_IDIOMAS = { frances: 'Francés', ingles: 'Inglés', aleman: 'Alemán' };
 let tab = 0;
+let certificadosSeleccionados = [];
+let eoiSeleccionados = [];
+
+function renderEOIRows() {
+  const container = $('eoi-rows');
+  container.replaceChildren();
+  eoiSeleccionados.forEach((fila, index) => {
+    const row = document.createElement('div');
+    row.className = 'language-choice';
+    row.dataset.index = index;
+    row.innerHTML = `<div class="language-controls eoi-controls">
+      <label>Idioma<select data-field="idioma" aria-label="Idioma EOI ${index + 1}"><option value="">Selecciona un idioma</option></select></label>
+      <label>Nivel<select data-field="nivel" aria-label="Nivel EOI ${index + 1}"><option value="">Selecciona un nivel</option><option value="B2">Avanzado B2</option><option value="C1">C1 o equivalente</option><option value="C2">C2 o equivalente</option></select></label>
+    </div>
+    <label class="eoi-check b2-check">¿Se obtuvo antes de la entrada en vigor del Real Decreto 1041/2017?
+      <select data-field="anterior" aria-label="B2 EOI ${index + 1} anterior al Real Decreto 1041/2017"><option value="">Selecciona</option><option value="si">Sí</option><option value="no">No</option></select>
+    </label>
+    <p class="note b2-note">El B2 solo puntúa si se obtuvo antes de esa fecha.</p>
+    <button class="language-remove" type="button" aria-label="Eliminar idioma EOI ${index + 1}">✕ Eliminar idioma</button>`;
+    const idioma = row.querySelector('[data-field="idioma"]');
+    Object.entries(IDIOMAS_EOI).forEach(([value, name]) => idioma.add(new Option(name, value)));
+    idioma.value = fila.idioma;
+    row.querySelector('[data-field="nivel"]').value = fila.nivel;
+    row.querySelector('[data-field="anterior"]').value = fila.anterior || '';
+    row.querySelector('.b2-check').classList.toggle('hidden', fila.nivel !== 'B2');
+    row.querySelector('.b2-note').classList.toggle('hidden', fila.nivel !== 'B2');
+    container.appendChild(row);
+  });
+}
+
+function renderLanguageRows() {
+  const container = $('language-rows');
+  container.replaceChildren();
+  certificadosSeleccionados.forEach((fila, index) => {
+    const row = document.createElement('div');
+    row.className = 'language-choice';
+    row.innerHTML = `<div class="language-controls">
+      <label>Idioma<select data-field="idioma" aria-label="Idioma del certificado ${index + 1}"><option value="">Selecciona un idioma</option></select></label>
+      <label>Nivel<select data-field="nivel" aria-label="Nivel del certificado ${index + 1}"><option value="">Selecciona un nivel</option></select></label>
+      <label>Título<select data-field="certificado" aria-label="Título del certificado ${index + 1}"><option value="">Selecciona un título</option></select></label>
+    </div>
+    <label class="eoi-check">¿Ya has contado este idioma en EOI (2.4.2)?
+      <select data-field="eoi" aria-label="Idioma del certificado ${index + 1} contado en EOI"><option value="no">No</option><option value="si">Sí</option></select>
+    </label>
+    <button class="language-remove" type="button" aria-label="Eliminar certificado ${index + 1}">✕ Eliminar certificado</button>`;
+    row.dataset.index = index;
+    const idioma = row.querySelector('[data-field="idioma"]');
+    Object.entries(NOMBRES_IDIOMAS).forEach(([value, name]) => idioma.add(new Option(name, value)));
+    idioma.value = fila.idioma;
+    const nivel = row.querySelector('[data-field="nivel"]');
+    ['C1', 'C2'].forEach(value => nivel.add(new Option(value, value)));
+    nivel.value = fila.nivel;
+    nivel.disabled = !idioma.value;
+    const titulo = row.querySelector('[data-field="certificado"]');
+    (CERTIFICADOS_ANEXO_VI[idioma.value] || []).forEach((value, i) => {
+      if (value.startsWith(nivel.value + ' — ')) titulo.add(new Option(value, String(i + 1)));
+    });
+    titulo.value = fila.certificado;
+    titulo.disabled = !idioma.value || !nivel.value;
+    if (titulo.selectedIndex > 0) titulo.title = titulo.selectedOptions[0].textContent;
+    const eoi = row.querySelector('[data-field="eoi"]');
+    eoi.value = fila.eoi;
+    row.querySelector('.eoi-check').classList.toggle('hidden', !titulo.value || num('idiomasEOI') === 0);
+    container.appendChild(row);
+  });
+}
 
 function update() {
   const f = {};
   ['publicaEsp','publicaOtras','privadaMismo','privadaDistinto'].forEach(k => f[k] = num(k + '-y') * 12 + num(k + '-m'));
   const form = { nota: num('nota'), escala4: $('escala').value === '4', doctorado: $('doctorado').value === '1', premioDoctorado: $('premioDoctorado').value === '1' };
-  ['masteres','titulos1ciclo','titulos2ciclo','musicaDanza','idiomasEOI','tsArtes','tsFP','tsDeportivo','idiomasAnexoVI'].forEach(k => form[k] = num(k));
+  ['masteres','titulos1ciclo','titulos2ciclo','musicaDanza','tsArtes','tsFP','tsDeportivo'].forEach(k => form[k] = num(k));
+  const eoiAnterior = num('idiomasEOI');
+  const anteriores = num('idiomasAnexoVI');
+  $('eoi-anteriores').classList.toggle('hidden', eoiAnterior === 0);
+  $('eoi-anexo-anterior').classList.toggle('hidden', anteriores === 0);
+  $('eoi-manager').disabled = eoiAnterior > 0 || anteriores > 0;
+  $('idiomas-anteriores').classList.toggle('hidden', anteriores === 0);
+  $('language-manager').disabled = anteriores > 0;
+  const evaluados = evaluarCertificados(certificadosSeleccionados);
+  const eoi = evaluarEOI(eoiSeleccionados);
+  const distribuidos = distribuirIdiomas(eoiSeleccionados, certificadosSeleccionados);
+  form.idiomasEOI = eoiAnterior || (anteriores ? 0 : distribuidos.eoi.length);
+  form.idiomasAnexoVI = anteriores || (eoiAnterior ? evaluados.filter(item => !item.eoi).length : distribuidos.anexo.length);
+  document.querySelectorAll('#language-rows .language-choice').forEach(row => {
+    const title = row.querySelector('[data-field="certificado"]');
+    row.querySelector('.eoi-check').classList.toggle('hidden', !title.value || eoiAnterior === 0);
+  });
+  $('eoi-summary').textContent = eoiAnterior || anteriores ? '' : eoi.length
+    ? eoi.map(item => `${IDIOMAS_EOI[item.idioma]} ${item.nivel}: ${distribuidos.eoi.some(value => value.idioma === item.idioma) ? '0,50 puntos en 2.4.2' : 'se valora el nivel superior en 2.5'}`).join(' · ')
+    : '';
+  $('language-summary').textContent = anteriores ? '' : evaluados.length
+    ? evaluados.map(item => {
+      const puntua = eoiAnterior ? !item.eoi : distribuidos.anexo.some(value => value.idioma === item.idioma);
+      return `${NOMBRES_IDIOMAS[item.idioma]} ${item.nivel}: ${puntua ? '0,50 puntos' : 'ya valorado en EOI'}`;
+    }).join(' · ')
+    : '';
   const o = { competencia: $('competencia').value };
   ['oposiciones','horasRecibidas','horasImpartidas','gruposTrabajo','coordinaciones','artisticos','deportivos'].forEach(k => o[k] = num(k));
   const m = Baremo.meritos({ exp: f, form, otros: o });
   [['exp','experiencia',5],['form','formacion',5],['otr','otros',2]].forEach(([id,key,max]) => {
     $('s-'+id).textContent = fmt(m[key]) + ' / ' + max;
     $('b-'+id).style.width = (m[key] / max * 100) + '%';
+    $('max-'+id).classList.toggle('hidden', m[key] < max);
   });
   $('total').textContent = fmt(m.total);
+  $('b-total').style.width = (m.total / 10 * 100) + '%';
+  $('max-total').classList.toggle('hidden', m.total < 10);
+  $('total-progress').setAttribute('aria-valuenow', m.total);
   const pen = Baremo.penalizacionOrtografia(num('faltas'));
   const p1 = Baremo.prueba1(num('p1a'), num('p1b'), pen);
   const p2 = Baremo.prueba2(num('p2a'), num('p2b'), num('penProg'));
   const g = Baremo.global(p1, p2, m.total);
+  $('meritos-ponderados').textContent = `${fmt(m.total / 3)} / 3,3333`;
   $('final').textContent = g.supera
-    ? `Oposición ${fmt(g.oposicion)} · Nota final ≈ ${fmt(g.global)} (2/3 oposición + 1/3 méritos)`
+    ? `Oposición ${fmt(g.oposicion)} · Nota final ≈ ${fmt(g.global)}`
     : `No se supera la oposición (cada parte ≥ 2,5 y cada prueba ≥ 5). Prueba 1: ${fmt(p1.nota)} · Prueba 2: ${fmt(p2.nota)}`;
 }
 
-const fields = () => [...document.querySelectorAll('main input, main select')];
+const fields = () => [...document.querySelectorAll('main input[id], main select[id]')];
 function save() {
   const d = {};
   fields().forEach(e => d[e.id] = e.value);
-  try { localStorage.setItem(KEY, JSON.stringify({ d, tab })); } catch (e) {}
+  try { localStorage.setItem(KEY, JSON.stringify({ d, tab, certificadosSeleccionados, eoiSeleccionados })); } catch (e) {}
 }
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!s) return;
     fields().forEach(e => { if (s.d && s.d[e.id] !== undefined) e.value = s.d[e.id]; });
+    if (Array.isArray(s.eoiSeleccionados)) {
+      eoiSeleccionados = s.eoiSeleccionados.filter(fila => fila && typeof fila === 'object');
+    }
+    if (Array.isArray(s.certificadosSeleccionados)) {
+      certificadosSeleccionados = s.certificadosSeleccionados.filter(fila => fila && typeof fila === 'object');
+    } else if (s.d) {
+      Object.keys(CERTIFICADOS_ANEXO_VI).forEach(idioma => {
+        const certificado = String(s.d['cert-' + idioma] || '');
+        const titulo = CERTIFICADOS_ANEXO_VI[idioma][Number(certificado) - 1];
+        if (titulo) certificadosSeleccionados.push({ idioma, nivel: titulo.slice(0, 2), certificado, eoi: s.d['eoi-' + idioma] === 'si' ? 'si' : 'no' });
+      });
+    }
     tab = Math.min(Math.max(s.tab | 0, 0), TABS.length - 1);
   } catch (e) {}
 }
@@ -271,6 +487,10 @@ function openReset() { $('reset').classList.add('open'); }
 function closeReset() { $('reset').classList.remove('open'); }
 function confirmReset() {
   fields().forEach(e => { e.value = e.tagName === 'SELECT' ? e.options[0].value : e.defaultValue; });
+  certificadosSeleccionados = [];
+  eoiSeleccionados = [];
+  renderEOIRows();
+  renderLanguageRows();
   tab = 0;
   closeReset(); render(); update(); save();
 }
@@ -280,8 +500,58 @@ try {
   if (d === '1' || (d === null && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
 } catch (e) {}
 load();
+$('footer-contact').appendChild(document.querySelector('#landing .contact-links').cloneNode(true));
+$('add-eoi').addEventListener('click', () => {
+  eoiSeleccionados.push({ idioma: '', nivel: '', anterior: '' });
+  renderEOIRows(); update(); save();
+  $('eoi-rows').lastElementChild.querySelector('[data-field="idioma"]').focus();
+});
+$('eoi-rows').addEventListener('change', event => {
+  const select = event.target.closest('select[data-field]');
+  if (!select) return;
+  const index = Number(select.closest('.language-choice').dataset.index);
+  const fila = eoiSeleccionados[index];
+  const field = select.dataset.field;
+  fila[field] = select.value;
+  if (field === 'nivel') fila.anterior = '';
+  renderEOIRows(); update(); save();
+  const next = field === 'idioma' ? 'nivel' : field === 'nivel' && fila.nivel === 'B2' ? 'anterior' : field;
+  $('eoi-rows').children[index].querySelector(`[data-field="${next}"]`).focus();
+});
+$('eoi-rows').addEventListener('click', event => {
+  const button = event.target.closest('.language-remove');
+  if (!button) return;
+  eoiSeleccionados.splice(Number(button.closest('.language-choice').dataset.index), 1);
+  renderEOIRows(); update(); save();
+  $('add-eoi').focus();
+});
+$('add-language').addEventListener('click', () => {
+  certificadosSeleccionados.push({ idioma: '', nivel: '', certificado: '', eoi: 'no' });
+  renderLanguageRows(); update(); save();
+  $('language-rows').lastElementChild.querySelector('[data-field="idioma"]').focus();
+});
+$('language-rows').addEventListener('change', event => {
+  const select = event.target.closest('select[data-field]');
+  if (!select) return;
+  const index = Number(select.closest('.language-choice').dataset.index);
+  const fila = certificadosSeleccionados[index];
+  const field = select.dataset.field;
+  fila[field] = select.value;
+  if (field === 'idioma') { fila.nivel = ''; fila.certificado = ''; fila.eoi = 'no'; }
+  if (field === 'nivel') { fila.certificado = ''; fila.eoi = 'no'; }
+  renderLanguageRows(); update(); save();
+  const next = field === 'idioma' ? 'nivel' : field === 'nivel' ? 'certificado' : field;
+  $('language-rows').children[index].querySelector(`[data-field="${next}"]`).focus();
+});
+$('language-rows').addEventListener('click', event => {
+  const button = event.target.closest('.language-remove');
+  if (!button) return;
+  certificadosSeleccionados.splice(Number(button.closest('.language-choice').dataset.index), 1);
+  renderLanguageRows(); update(); save();
+  $('add-language').focus();
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReset(); });
 fields().forEach(e => e.addEventListener('input', () => { update(); save(); }));
-render(); update();
+renderEOIRows(); renderLanguageRows(); render(); update();
 </script>
 </body></html>

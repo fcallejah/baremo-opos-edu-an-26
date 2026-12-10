@@ -37,8 +37,7 @@
 
   function otros(o) {
     let p = Math.min(n(o.oposiciones), 2) * 0.5;
-    p += Math.floor(n(o.horasRecibidas) / 30) * 0.2;
-    p += Math.floor(n(o.horasImpartidas) / 30) * 0.2;
+    p += Math.floor((n(o.horasRecibidas) + n(o.horasImpartidas)) / 30) * 0.2;
     p += n(o.gruposTrabajo) * 0.2 + n(o.coordinaciones) * 0.5;
     p += n(o.artisticos) + n(o.deportivos);
     p += COMPETENCIA[o.competencia] || 0;

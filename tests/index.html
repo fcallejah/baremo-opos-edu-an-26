@@ -1,5 +1,6 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Tests</title><pre id="o"></pre>
-<script src="../score.js"></script>
+<script src="../score.js?v=2"></script>
+<script src="../certificados.js?v=2"></script>
 <script>
 const B = Baremo, out = [];
 const near = (a, b, m) => out.push((Math.abs(a - b) < 1e-9 ? 'PASS ' : 'FAIL ') + m + ' (' + a + ' vs ' + b + ')');
@@ -11,8 +12,82 @@ near(B.expediente(7.5), 1, 'exp 7.5'); near(B.expediente(2.3, true), 1, 'exp 4')
 near(B.formacion({ nota: 9, doctorado: true, masteres: 2, titulos2ciclo: 3 }), 5, 'cap formación');
 near(B.otros({ oposiciones: 5, competencia: 'B2', horasRecibidas: 65 }), 2, 'cap otros');
 near(B.otros({ competencia: 'A2', horasRecibidas: 59 }), 0.5, '59h');
+near(B.otros({ horasRecibidas: 20, horasImpartidas: 20 }), 0.2, 'se acumulan cursos superados e impartidos');
+near(B.otros({ horasRecibidas: 300 }), 2, '300 horas alcanzan el máximo del apartado 3');
+near(B.otros({ horasRecibidas: 240, oposiciones: 1 }), 2, 'los demás méritos comparten el máximo');
 near(B.penalizacionOrtografia(3), 2.5, 'ort 3'); near(B.penalizacionOrtografia(5), 10, 'ort 5');
 near(B.global(B.prueba1(6, 6), B.prueba2(6, 6), 6).global, 6 * 2 / 3 + 2, 'global');
 near(B.global(B.prueba1(2, 9), B.prueba2(6, 6), 6).supera ? 1 : 0, 0, 'mínimos');
+near(CERTIFICADOS_ANEXO_VI.frances.length, 4, 'certificados francés');
+near(CERTIFICADOS_ANEXO_VI.ingles.length, 19, 'certificados inglés');
+near(CERTIFICADOS_ANEXO_VI.aleman.length, 8, 'certificados alemán');
+near(CERTIFICADOS_ANEXO_VI.ingles.some(c => /Aptis ESOL General/i.test(c)) ? 1 : 0, 0, 'Aptis General no figura en anexo VI');
+const frame = document.createElement('iframe');
+frame.hidden = true;
+frame.addEventListener('load', () => {
+  const doc = frame.contentDocument, app = frame.contentWindow;
+  const landingLinks = [...doc.querySelectorAll('#landing .contact-links a')].map(a => a.href);
+  const footerLinks = [...doc.querySelectorAll('#footer-contact a')].map(a => a.href);
+  near(JSON.stringify(landingLinks) === JSON.stringify(footerLinks) ? 1 : 0, 1, 'contactos del pie coinciden con la portada');
+  doc.querySelectorAll('main input[id]').forEach(input => { input.value = '0'; });
+  doc.querySelectorAll('main select[id]').forEach(select => { select.selectedIndex = 0; });
+  app.eval("eoiSeleccionados = []");
+  app.eval("certificadosSeleccionados = [{idioma:'ingles',nivel:'C1',certificado:'5',eoi:'no'}]");
+  app.renderLanguageRows();
+  app.update();
+  near(parseFloat(doc.getElementById('s-form').textContent.replace(',', '.')), 0.5, 'certificado del anexo suma 0,5');
+  app.eval("certificadosSeleccionados.push({idioma:'ingles',nivel:'C2',certificado:'14',eoi:'no'})");
+  app.renderLanguageRows();
+  app.update();
+  near(parseFloat(doc.getElementById('s-form').textContent.replace(',', '.')), 0.5, 'dos niveles del mismo idioma suman solo una vez');
+  near(doc.getElementById('language-summary').textContent.includes('Inglés C2') ? 1 : 0, 1, 'se muestra el nivel superior');
+  app.eval("certificadosSeleccionados.push({idioma:'frances',nivel:'C1',certificado:'1',eoi:'no'})");
+  app.renderLanguageRows();
+  app.update();
+  near(parseFloat(doc.getElementById('s-form').textContent.replace(',', '.')), 1, 'otro idioma suma 0,5');
+  app.eval("eoiSeleccionados = [{idioma:'ingles',nivel:'C1',anterior:''}]");
+  app.renderEOIRows();
+  app.update();
+  near(parseFloat(doc.getElementById('s-form').textContent.replace(',', '.')), 1, 'EOI y anexo del mismo idioma no duplican');
+  near(doc.getElementById('eoi-summary').textContent.includes('nivel superior en 2.5') ? 1 : 0, 1, 'se valora el C2 del anexo frente al C1 EOI');
+  app.eval("eoiSeleccionados.push({idioma:'italiano',nivel:'B2',anterior:'no'})");
+  app.update();
+  near(parseFloat(doc.getElementById('s-form').textContent.replace(',', '.')), 1, 'B2 EOI posterior no puntúa');
+  app.eval("eoiSeleccionados[1].anterior = 'si'");
+  app.update();
+  near(parseFloat(doc.getElementById('s-form').textContent.replace(',', '.')), 1.5, 'B2 EOI anterior puntúa');
+  app.eval("eoiSeleccionados.push({idioma:'italiano',nivel:'B2',anterior:'si'})");
+  app.update();
+  near(parseFloat(doc.getElementById('s-form').textContent.replace(',', '.')), 1.5, 'dos EOI del mismo idioma y nivel no duplican');
+  app.eval("eoiSeleccionados = []");
+  doc.getElementById('idiomasAnexoVI').value = '2';
+  app.update();
+  near(parseFloat(doc.getElementById('s-form').textContent.replace(',', '.')), 1, 'se conserva el total anterior sin duplicar');
+  near(doc.getElementById('language-manager').disabled ? 1 : 0, 1, 'selector bloqueado hasta revisar el total anterior');
+  doc.getElementById('idiomasAnexoVI').value = '0';
+  app.eval("certificadosSeleccionados = []");
+  app.eval("eoiSeleccionados = []");
+  const badgeVisible = id => !doc.getElementById('max-' + id).classList.contains('hidden') ? 1 : 0;
+  app.update();
+  ['exp', 'form', 'otr', 'total'].forEach(id => near(badgeVisible(id), 0, 'sin aviso antes del máximo: ' + id));
+  near(doc.getElementById('meritos-ponderados').textContent.includes('0,0000 / 3,3333') ? 1 : 0, 1, 'méritos ponderados sin puntos');
+  doc.getElementById('publicaEsp-y').value = '5';
+  doc.getElementById('masteres').value = '5';
+  doc.getElementById('horasRecibidas').value = '300';
+  app.update();
+  ['exp', 'form', 'otr', 'total'].forEach(id => near(badgeVisible(id), 1, 'aviso al alcanzar el máximo: ' + id));
+  near(doc.getElementById('meritos-ponderados').textContent.includes('3,3333 / 3,3333') ? 1 : 0, 1, 'méritos ponderados con máximo total');
+  doc.getElementById('masteres').value = '6';
+  app.update();
+  near(badgeVisible('form'), 1, 'aviso permanece al superar el máximo');
+  doc.getElementById('masteres').value = '2';
+  app.update();
+  near(badgeVisible('form'), 0, 'aviso desaparece al bajar del máximo');
+  near(badgeVisible('total'), 0, 'aviso del total desaparece al bajar del máximo');
+  near(doc.getElementById('meritos-ponderados').textContent.includes('3,0000 / 3,3333') ? 1 : 0, 1, 'méritos ponderados se actualizan');
+  document.getElementById('o').textContent = out.join('\n');
+});
+frame.src = '../index.html';
+document.body.appendChild(frame);
 document.getElementById('o').textContent = out.join('\n');
 </script>
