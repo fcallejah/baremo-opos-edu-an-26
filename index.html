@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="landing-open">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,34 +7,129 @@
 <meta name="description" content="Calculadora de la fase de concurso (méritos) de las oposiciones docentes de Andalucía 2026 (BOJA nº 38, 25-02-2026).">
 <meta name="theme-color" content="#007849">
 <style>
-:root{--g:#007849;--bg:#f4f6f5;--t:#1f2d27}
+:root{--g:#007849;--gd:#00623b;--bg:#f4f6f5;--t:#1f2d27;--card:#fff;--line:#eee;--muted:#666;--inp:#fff}
+html.dark{--bg:#111827;--t:#f3f4f6;--card:#1f2937;--line:#374151;--muted:#9ca3af;--inp:#374151}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.4}
-header{background:var(--g);color:#fff;padding:1rem}
-header h1{margin:0;font-size:1.3rem}header p{margin:.3rem 0 0;font-size:.85rem;opacity:.9}
-main{max-width:860px;margin:0 auto;padding:1rem}
-section{background:#fff;border-radius:10px;padding:1rem;margin-bottom:1rem;box-shadow:0 1px 3px #0002}
+html.landing-open,html.landing-open body{overflow:hidden}
+.hidden{display:none!important}
+
+#landing{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:hidden;background:linear-gradient(135deg,#f0fdf4,#d1fae5)}
+html.dark #landing{background:linear-gradient(135deg,#064e3b,#022c22)}
+.waves{position:absolute;inset:0;pointer-events:none}
+.wave{position:absolute;left:-15%;width:130%;height:66vh;bottom:-10vh;animation:rise 11s ease-in-out infinite alternate}
+.wave:nth-child(1){opacity:.34;animation-duration:13s}
+.wave:nth-child(2){opacity:.41;animation-duration:10s;animation-delay:-4s}
+.wave:nth-child(3){opacity:.48;animation-duration:15s;animation-delay:-7s}
+.wave:nth-child(4){opacity:.42;animation-duration:12s;animation-delay:-5s}
+html.dark .wave{opacity:.3}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-6vh)}}
+@media (prefers-reduced-motion:reduce){.wave{animation:none}}
+.lcard{position:relative;z-index:1;background:var(--card);max-width:32rem;width:100%;max-height:calc(100% - 2rem);overflow-y:auto;border-radius:1rem;box-shadow:0 20px 40px #0003;padding:2rem;text-align:center;border:1px solid var(--line);scrollbar-width:none}
+.lcard::-webkit-scrollbar{display:none}
+.logo{width:5rem;height:5rem;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;box-shadow:0 6px 14px #0003}
+.lcard h1{font-size:1.7rem;margin:0 0 .3rem}
+.lcard .sub2{color:var(--muted);margin:0 0 .6rem}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;background:var(--line);border-radius:999px;padding:.25rem .8rem;margin-bottom:1rem}
+.alert{background:#fefce8;border-left:4px solid #facc15;color:#854d0e;text-align:left;font-size:.88rem;padding:.8rem 1rem;border-radius:0 6px 6px 0;margin-bottom:1rem}
+html.dark .alert{background:#422006;color:#fde68a}
+.alert b{text-transform:uppercase;display:block;font-size:1rem;margin-bottom:.2rem}
+.linkbtn{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem;border:2px solid #2c3e5033;border-radius:12px;color:var(--t);text-decoration:none;font-weight:600;font-size:.85rem;margin-bottom:.8rem}
+.enter{position:sticky;bottom:0;background:var(--card);padding:.6rem 0;margin-bottom:.6rem}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:.8rem 1.2rem}
+.primary{background:var(--g);color:#fff}.primary:hover{background:var(--gd)}
+.gray{background:#e5e7eb;color:#1f2937}
+html.dark .gray{background:#374151;color:#f3f4f6}
+.enter .btn{width:100%}
+.credits{font-size:.75rem;color:var(--muted)}
+.credits a{color:inherit}
+
+#app{opacity:0;transition:opacity .5s;min-height:100vh;display:flex;flex-direction:column}
+#app.show{opacity:1}
+.top{position:sticky;top:0;z-index:40;background:var(--card);box-shadow:0 1px 3px #0002}
+.top .row{max-width:860px;margin:0 auto;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.top h1{margin:0;font-size:.95rem}
+.top small{display:block;color:var(--g);font-weight:600;font-size:.7rem}
+.icons{display:flex;gap:.5rem;align-items:center}
+.ib{display:inline-flex;align-items:center;gap:.35rem;border:1px solid #bbb;background:var(--card);color:var(--t);border-radius:6px;padding:.35rem;cursor:pointer;font-size:.75rem;font-weight:600}
+.ib:hover{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
+.ib.dk{background:#1f2937;color:#fff;border-color:#1f2937}
+html.dark .ib.dk{background:#fff;color:#111}
+.ib.dk:hover{background:#374151;color:#fff}
+.ib svg{width:16px;height:16px}
+@media(max-width:560px){.ib span{display:none}.top h1{font-size:.8rem}}
+.tabs{max-width:860px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:.7rem 1rem;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.tabs button[aria-current=page]{color:var(--g);border-color:var(--g)}
+html.dark .tabs button[aria-current=page]{color:#34d399;border-color:#34d399}
+main{max-width:860px;width:100%;margin:0 auto;padding:1rem;flex:1}
+section{background:var(--card);border-radius:10px;padding:1rem;margin-bottom:1rem;box-shadow:0 1px 3px #0002}
 h2{margin:0 0 .5rem;font-size:1.1rem;color:var(--g)}
-label{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.35rem 0;border-bottom:1px solid #eee;font-size:.9rem}
-label small{display:block;color:#666}
-input[type=number],select{width:90px;padding:.35rem;border:1px solid #bbb;border-radius:6px;font-size:1rem}
+html.dark h2{color:#34d399}
+label{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.35rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+input[type=number],select{width:90px;padding:.35rem;border:1px solid #bbb;border-radius:6px;font-size:1rem;background:var(--inp);color:var(--t)}
 select{width:auto}
-.bar{height:10px;background:#dde;border-radius:6px;overflow:hidden;margin:.4rem 0}
+.bar{height:10px;background:#cbd5e1;border-radius:6px;overflow:hidden;margin:.4rem 0}
 .bar>div{height:100%;background:var(--g);width:0;transition:width .2s}
 .sub{font-weight:600;display:flex;justify-content:space-between}
-.total{position:sticky;bottom:0;background:var(--g);color:#fff;padding:.7rem 1rem;border-radius:10px;font-size:1.1rem;display:flex;justify-content:space-between}
-.note{font-size:.8rem;color:#555}
-.warn{background:#fff6c8;border-left:4px solid #e0b400;padding:.5rem;font-size:.85rem;margin:.5rem 0}
+.total{position:sticky;bottom:0;background:var(--g);color:#fff;padding:.7rem 1rem;border-radius:10px;font-size:1.1rem;display:flex;justify-content:space-between;margin-bottom:1rem}
+.note{font-size:.8rem;color:var(--muted)}
+.warn{background:#fff6c8;color:#5c4a00;border-left:4px solid #e0b400;padding:.5rem;font-size:.85rem;margin:.5rem 0}
 .res{font-size:1.05rem;font-weight:600;margin-top:.6rem}
-footer{font-size:.75rem;color:#555;padding:1rem;text-align:center}
+.nav{display:flex;justify-content:flex-end;gap:.7rem;margin:1.2rem 0}
+.nav .btn{display:inline-flex;align-items:center;gap:.4rem;font-weight:600}
+footer{font-size:.75rem;color:var(--muted);padding:1rem;text-align:center}
+
+#reset{position:fixed;inset:0;z-index:60;background:#0008;display:none;align-items:center;justify-content:center;padding:1rem}
+#reset.open{display:flex}
+#reset .box{background:var(--card);max-width:28rem;width:100%;border-radius:12px;padding:1.5rem;box-shadow:0 20px 40px #0005}
+#reset h2{color:var(--t);margin:0 0 .5rem}
+#reset .acts{display:flex;justify-content:flex-end;gap:.7rem;margin-top:1.5rem}
+.danger{background:#dc2626;color:#fff}.danger:hover{background:#b91c1c}
 </style>
 </head>
 <body>
-<header><h1>Baremo oposiciones Educación Andalucía 2026</h1>
-<p>Fase de concurso (méritos) · Orden de 20-02-2026 · BOJA nº 38, 25-02-2026 · Anexo II</p></header>
+
+<div id="landing">
+  <div class="waves" aria-hidden="true">
+    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#86efac" d="M0 250 C180 180 300 310 480 250 S780 190 960 250 S1260 320 1440 240 L1440 1200 L0 1200 Z"/></svg>
+    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#6ee7b7" d="M0 320 C160 390 330 250 500 320 S820 400 990 310 S1280 250 1440 330 L1440 1200 L0 1200 Z"/></svg>
+    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#4ade80" d="M0 400 C180 330 330 470 520 400 S830 330 1010 410 S1280 470 1440 390 L1440 1200 L0 1200 Z"/></svg>
+    <svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path fill="#22c55e" d="M0 475 C180 420 340 520 520 470 S830 410 1010 475 S1280 530 1440 465 L1440 1200 L0 1200 Z"/></svg>
+  </div>
+  <div class="lcard">
+    <button class="ib dk" onclick="toggleDark()" title="Cambiar modo diurno/nocturno" aria-label="Cambiar modo diurno/nocturno" style="position:absolute;top:.7rem;right:.7rem">🌓</button>
+    <div class="logo"><svg width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+    <h1>Baremo Oposiciones Educación Andalucía 2026</h1>
+    <p class="sub2">Fase de concurso (méritos) · Cuerpos docentes</p>
+    <p class="pill">📍 Junta de Andalucía · Consejería de Educación</p>
+    <div class="alert"><b>⚠ ¡Atención!</b>Registrar un baremo aquí no quiere decir validación: todo mérito debe ser aprobado por la comisión baremadora. Esto es solo una herramienta indicativa.</div>
+    <a class="linkbtn" href="https://www.juntadeandalucia.es/boja/2026/38/c01/BOJA26-203801-00120-2586-01_00333808.pdf" target="_blank" rel="noopener noreferrer">📄 BOJA nº 38 (25-02-2026) ↗</a>
+    <div class="enter"><button class="btn primary" onclick="closeLanding()">Entendido, acceder a la calculadora</button></div>
+    <p class="credits">Inspirada en la Calculadora de Traslados CGT<br>Creada por fcallejah con mucho cariño desde Cuevas Bajas (Málaga)<br>🥕 💜 🫒 🏞️</p>
+    <a class="credits" href="https://github.com/fcallejah/baremo-opos-edu-an-26" target="_blank" rel="noopener noreferrer">github.com/fcallejah/baremo-opos-edu-an-26</a>
+  </div>
+</div>
+
+<div id="app">
+  <header class="top">
+    <div class="row">
+      <div><h1>Baremo Oposiciones Educación And. 2026</h1><small>Fase de concurso · BOJA nº 38</small></div>
+      <div class="icons">
+        <button class="ib dk" onclick="toggleDark()" title="Cambiar modo diurno/nocturno" aria-label="Cambiar modo diurno/nocturno">🌓</button>
+        <button class="ib" onclick="openReset()" title="Borrar puntuación" aria-label="Borrar puntuación">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 20h16"/><g transform="rotate(-42 12 10)"><rect x="8" y="3" width="8" height="14" rx="1.5" stroke-width="1.8"/><path stroke-linecap="round" stroke-width="1.5" d="M8.5 12h7"/></g></svg>
+          <span>Borrar puntuación</span>
+        </button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+
 <main>
 <div class="warn"><b>¡Atención!</b> Registrar un baremo aquí no quiere decir validación: todo mérito debe ser aprobado por la comisión baremadora. Esto es solo una herramienta indicativa.</div>
 
+<div data-tab="0">
 <section id="exp"><h2>1. Experiencia docente previa <span class="note">(máx. 5)</span></h2>
 <div class="note">Meses totales. Máx. 5 años; no se acumulan servicios simultáneos. Se aplican primero los tramos mejor valorados.</div>
 <label>1.1 Especialidad del cuerpo, centros públicos (1,00/año)<input type="number" min="0" id="publicaEsp" value="0"></label>
@@ -42,7 +137,9 @@ footer{font-size:.75rem;color:#555;padding:1rem;text-align:center}
 <label>1.5 Mismo nivel educativo, otros centros (0,50/año)<input type="number" min="0" id="privadaMismo" value="0"></label>
 <label>1.7 Distinto nivel educativo, otros centros (0,25/año)<input type="number" min="0" id="privadaDistinto" value="0"></label>
 <div class="sub"><span>Subtotal</span><span id="s-exp">0</span></div><div class="bar"><div id="b-exp"></div></div></section>
+</div>
 
+<div data-tab="1">
 <section id="for"><h2>2. Formación académica <span class="note">(máx. 5)</span></h2>
 <label>2.1 Nota media del título de ingreso<span><input type="number" step="0.01" min="0" id="nota" value="0"> <select id="escala"><option value="10">0–10</option><option value="4">0–4</option></select></span></label>
 <label>2.2.1 Doctorado<select id="doctorado"><option value="0">No</option><option value="1">Sí (1,00)</option></select></label>
@@ -57,7 +154,9 @@ footer{font-size:.75rem;color:#555;padding:1rem;text-align:center}
 <label>2.4.5 Técnico Deportivo Superior (0,20)<input type="number" min="0" id="tsDeportivo" value="0"></label>
 <label>2.5 Idiomas C1/C2 Anexo VI (0,50 por idioma; incompatible con 2.4.2 del mismo idioma)<input type="number" min="0" id="idiomasAnexoVI" value="0"></label>
 <div class="sub"><span>Subtotal</span><span id="s-form">0</span></div><div class="bar"><div id="b-form"></div></div></section>
+</div>
 
+<div data-tab="2">
 <section id="otr"><h2>3. Otros méritos <span class="note">(máx. 2)</span></h2>
 <label>3.1 Procedimientos selectivos superados desde 2012, misma especialidad (0,50 c/u, máx. 2)<input type="number" min="0" id="oposiciones" value="0"></label>
 <label>3.2.1 Horas de cursos superados (0,20 por 30 h)<input type="number" min="0" id="horasRecibidas" value="0"></label>
@@ -68,11 +167,11 @@ footer{font-size:.75rem;color:#555;padding:1rem;text-align:center}
 <label>3.5 Méritos deportivos <span class="note">(solo Educación Física): suma de puntos</span><input type="number" step="0.1" min="0" id="deportivos" value="0"></label>
 <label>3.6 Competencia digital (solo el nivel más alto)<select id="competencia"><option value="none">Ninguna</option><option value="A1">A1 (0,15)</option><option value="A2">A2 (0,30)</option><option value="B1">B1 (0,45)</option><option value="B2">B2 o superior (0,60)</option></select></label>
 <div class="sub"><span>Subtotal</span><span id="s-otr">0</span></div><div class="bar"><div id="b-otr"></div></div></section>
+</div>
 
-<div class="total"><span>Total méritos (máx. 10)</span><span id="total">0,0000</span></div>
-
-<section style="margin-top:1rem"><h2>Estimación de la nota final</h2>
-<div class="note">Prueba 1: parte A (práctica) y B (tema), mínimo 2,5 cada una. Prueba 2: programación 30 % y unidad didáctica 70 %, mínimo 2,5 cada una. Ambas pruebas ≥ 5.</div>
+<div data-tab="3">
+<section><h2>Estimación de la nota final</h2>
+<div class="note">Peso: 2/3 oposición + 1/3 méritos (bases 8.1 y 9.1). Prueba 1: parte A (práctica) y B (tema), mínimo 2,5 cada una. Prueba 2: programación 30 % y unidad didáctica 70 %, mínimo 2,5 cada una. Ambas pruebas ≥ 5.</div>
 <label>Prueba 1 – Parte A<input type="number" step="0.01" min="0" max="10" id="p1a" value="0"></label>
 <label>Prueba 1 – Parte B<input type="number" step="0.01" min="0" max="10" id="p1b" value="0"></label>
 <label>Faltas de ortografía distintas (Anexo VII)<input type="number" min="0" id="faltas" value="0"></label>
@@ -80,13 +179,31 @@ footer{font-size:.75rem;color:#555;padding:1rem;text-align:center}
 <label>Prueba 2 – Unidad didáctica<input type="number" step="0.01" min="0" max="10" id="p2b" value="0"></label>
 <label>Penalizaciones Anexo VIII (programación)<input type="number" step="0.5" min="0" id="penProg" value="0"></label>
 <div class="res" id="final"></div></section>
+</div>
+
+<div class="total"><span>Total méritos (máx. 10)</span><span id="total">0,0000</span></div>
+<div class="nav" id="navbtns"></div>
 </main>
 <footer>Herramienta orientativa no oficial. Fuente: <a href="https://www.juntadeandalucia.es/boja/2026/38/c01/BOJA26-203801-00120-2586-01_00333808.pdf">BOJA nº 38 (25-02-2026)</a>. Comprueba siempre la baremación oficial.</footer>
+</div>
+
+<div id="reset" role="dialog" aria-modal="true" aria-labelledby="reset-title" onclick="if(event.target===this)closeReset()">
+  <div class="box">
+    <h2 id="reset-title">¿Borrar todos los datos?</h2>
+    <p class="note" style="font-size:.9rem">Se eliminarán los méritos introducidos en esta calculadora. Esta acción no se puede deshacer.</p>
+    <div class="acts"><button class="btn gray" onclick="closeReset()">Cancelar</button><button class="btn danger" onclick="confirmReset()">Borrar datos</button></div>
+  </div>
+</div>
+
 <script src="score.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = v => v.toFixed(4).replace('.', ',');
 const num = id => parseFloat($(id).value) || 0;
+const KEY = 'baremo-opos-edu-an-26';
+const TABS = ['1. Experiencia', '2. Formación', '3. Otros méritos', 'Nota final'];
+let tab = 0;
+
 function update() {
   const f = {};
   ['publicaEsp','publicaOtras','privadaMismo','privadaDistinto'].forEach(k => f[k] = num(k));
@@ -108,7 +225,58 @@ function update() {
     ? `Oposición ${fmt(g.oposicion)} · Nota final ≈ ${fmt(g.global)} (2/3 oposición + 1/3 méritos)`
     : `No se supera la oposición (cada parte ≥ 2,5 y cada prueba ≥ 5). Prueba 1: ${fmt(p1.nota)} · Prueba 2: ${fmt(p2.nota)}`;
 }
-document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', update));
-update();
+
+const fields = () => [...document.querySelectorAll('main input, main select')];
+function save() {
+  const d = {};
+  fields().forEach(e => d[e.id] = e.value);
+  try { localStorage.setItem(KEY, JSON.stringify({ d, tab })); } catch (e) {}
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!s) return;
+    fields().forEach(e => { if (s.d && s.d[e.id] !== undefined) e.value = s.d[e.id]; });
+    tab = Math.min(Math.max(s.tab | 0, 0), TABS.length - 1);
+  } catch (e) {}
+}
+
+const ARROW_L = '<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>';
+const ARROW_R = '<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>';
+function render() {
+  $('tabs').innerHTML = TABS.map((t, i) => `<button onclick="switchTab(${i})" aria-current="${i === tab ? 'page' : 'false'}">${t}</button>`).join('');
+  document.querySelectorAll('[data-tab]').forEach(d => d.classList.toggle('hidden', +d.dataset.tab !== tab));
+  $('navbtns').innerHTML =
+    (tab > 0 ? `<button class="btn gray" onclick="switchTab(${tab - 1})">${ARROW_L} Apartado previo</button>` : '') +
+    (tab < TABS.length - 1 ? `<button class="btn primary" onclick="switchTab(${tab + 1})">${tab === TABS.length - 2 ? 'Ver nota final' : 'Siguiente apartado'} ${ARROW_R}</button>` : '');
+}
+function switchTab(i) { tab = i; render(); window.scrollTo({ top: 0 }); save(); }
+
+function closeLanding() {
+  $('landing').classList.add('hidden');
+  document.documentElement.classList.remove('landing-open');
+  $('app').classList.add('show');
+  window.scrollTo({ top: 0 });
+}
+function toggleDark() {
+  const on = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem(KEY + '-dark', on ? '1' : '0'); } catch (e) {}
+}
+function openReset() { $('reset').classList.add('open'); }
+function closeReset() { $('reset').classList.remove('open'); }
+function confirmReset() {
+  fields().forEach(e => { e.value = e.tagName === 'SELECT' ? e.options[0].value : e.defaultValue; });
+  tab = 0;
+  closeReset(); render(); update(); save();
+}
+
+try {
+  const d = localStorage.getItem(KEY + '-dark');
+  if (d === '1' || (d === null && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+} catch (e) {}
+load();
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReset(); });
+fields().forEach(e => e.addEventListener('input', () => { update(); save(); }));
+render(); update();
 </script>
 </body></html>
