@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baremo Oposiciones Educación Andalucía 2026</title>
+<meta name="description" content="Calculadora de la fase de concurso (méritos) de las oposiciones docentes de Andalucía 2026 (BOJA nº 38, 25-02-2026).">
+<meta name="theme-color" content="#007849">
+<style>
+:root{--g:#007849;--bg:#f4f6f5;--t:#1f2d27}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.4}
+header{background:var(--g);color:#fff;padding:1rem}
+header h1{margin:0;font-size:1.3rem}header p{margin:.3rem 0 0;font-size:.85rem;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:1rem}
+section{background:#fff;border-radius:10px;padding:1rem;margin-bottom:1rem;box-shadow:0 1px 3px #0002}
+h2{margin:0 0 .5rem;font-size:1.1rem;color:var(--g)}
+label{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.35rem 0;border-bottom:1px solid #eee;font-size:.9rem}
+label small{display:block;color:#666}
+input[type=number],select{width:90px;padding:.35rem;border:1px solid #bbb;border-radius:6px;font-size:1rem}
+select{width:auto}
+.bar{height:10px;background:#dde;border-radius:6px;overflow:hidden;margin:.4rem 0}
+.bar>div{height:100%;background:var(--g);width:0;transition:width .2s}
+.sub{font-weight:600;display:flex;justify-content:space-between}
+.total{position:sticky;bottom:0;background:var(--g);color:#fff;padding:.7rem 1rem;border-radius:10px;font-size:1.1rem;display:flex;justify-content:space-between}
+.note{font-size:.8rem;color:#555}
+.warn{background:#fff6c8;border-left:4px solid #e0b400;padding:.5rem;font-size:.85rem;margin:.5rem 0}
+.res{font-size:1.05rem;font-weight:600;margin-top:.6rem}
+footer{font-size:.75rem;color:#555;padding:1rem;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>Baremo oposiciones Educación Andalucía 2026</h1>
+<p>Fase de concurso (méritos) · Orden de 20-02-2026 · BOJA nº 38, 25-02-2026 · Anexo II</p></header>
+<main>
+<div class="warn"><b>Ojo:</b> el peso no es 1/3 + 1/3 + 1/3. Según las bases 8.1 y 9.1, la nota final es <b>2/3 oposición</b> (media de la prueba 1 y la prueba 2, que incluye la defensa de la programación y la unidad didáctica) y <b>1/3 concurso de méritos</b> (máx. 10 puntos). Solo se valoran méritos a quienes superan la oposición.</div>
+
+<section id="exp"><h2>1. Experiencia docente previa <span class="note">(máx. 5)</span></h2>
+<div class="note">Meses totales. Máx. 5 años; no se acumulan servicios simultáneos. Se aplican primero los tramos mejor valorados.</div>
+<label>1.1 Especialidad del cuerpo, centros públicos (1,00/año)<input type="number" min="0" id="publicaEsp" value="0"></label>
+<label>1.3 Otras especialidades de otros cuerpos, centros públicos (0,50/año)<input type="number" min="0" id="publicaOtras" value="0"></label>
+<label>1.5 Mismo nivel educativo, otros centros (0,50/año)<input type="number" min="0" id="privadaMismo" value="0"></label>
+<label>1.7 Distinto nivel educativo, otros centros (0,25/año)<input type="number" min="0" id="privadaDistinto" value="0"></label>
+<div class="sub"><span>Subtotal</span><span id="s-exp">0</span></div><div class="bar"><div id="b-exp"></div></div></section>
+
+<section id="for"><h2>2. Formación académica <span class="note">(máx. 5)</span></h2>
+<label>2.1 Nota media del título de ingreso<span><input type="number" step="0.01" min="0" id="nota" value="0"> <select id="escala"><option value="10">0–10</option><option value="4">0–4</option></select></span></label>
+<label>2.2.1 Doctorado<select id="doctorado"><option value="0">No</option><option value="1">Sí (1,00)</option></select></label>
+<label>2.2.2 Másteres oficiales / DEA / suficiencia investigadora (1,00 c/u)<input type="number" min="0" id="masteres" value="0"></label>
+<label>2.2.3 Premio extraordinario de doctorado<select id="premioDoctorado"><option value="0">No</option><option value="1">Sí (0,50)</option></select></label>
+<label>2.3.1 Titulaciones de 1.er ciclo (1,00 c/u)<input type="number" min="0" id="titulos1ciclo" value="0"></label>
+<label>2.3.2 Titulaciones de 2.º ciclo / Grado (1,00 c/u)<input type="number" min="0" id="titulos2ciclo" value="0"></label>
+<label>2.4.1 Título profesional de Música/Danza, grado medio (0,50)<input type="number" min="0" id="musicaDanza" value="0"></label>
+<label>2.4.2 Certificado nivel avanzado/C1/C2 EOI (0,50 por idioma)<input type="number" min="0" id="idiomasEOI" value="0"></label>
+<label>2.4.3 Técnico Superior Artes Plásticas (0,20)<input type="number" min="0" id="tsArtes" value="0"></label>
+<label>2.4.4 Técnico Superior FP (0,20)<input type="number" min="0" id="tsFP" value="0"></label>
+<label>2.4.5 Técnico Deportivo Superior (0,20)<input type="number" min="0" id="tsDeportivo" value="0"></label>
+<label>2.5 Idiomas C1/C2 Anexo VI (0,50 por idioma; incompatible con 2.4.2 del mismo idioma)<input type="number" min="0" id="idiomasAnexoVI" value="0"></label>
+<div class="sub"><span>Subtotal</span><span id="s-form">0</span></div><div class="bar"><div id="b-form"></div></div></section>
+
+<section id="otr"><h2>3. Otros méritos <span class="note">(máx. 2)</span></h2>
+<label>3.1 Procedimientos selectivos superados desde 2012, misma especialidad (0,50 c/u, máx. 2)<input type="number" min="0" id="oposiciones" value="0"></label>
+<label>3.2.1 Horas de cursos superados (0,20 por 30 h)<input type="number" min="0" id="horasRecibidas" value="0"></label>
+<label>3.2.2 Horas de cursos impartidos (0,20 por 30 h)<input type="number" min="0" id="horasImpartidas" value="0"></label>
+<label>3.3.1 Cursos académicos en grupos de trabajo/proyectos (0,20)<input type="number" min="0" id="gruposTrabajo" value="0"></label>
+<label>3.3.2 Cursos académicos de coordinación (0,50)<input type="number" min="0" id="coordinaciones" value="0"></label>
+<label>3.4 Méritos artísticos <span class="note">(solo Música PES y Cuerpo 594): suma de puntos</span><input type="number" step="0.05" min="0" id="artisticos" value="0"></label>
+<label>3.5 Méritos deportivos <span class="note">(solo Educación Física): suma de puntos</span><input type="number" step="0.1" min="0" id="deportivos" value="0"></label>
+<label>3.6 Competencia digital (solo el nivel más alto)<select id="competencia"><option value="none">Ninguna</option><option value="A1">A1 (0,15)</option><option value="A2">A2 (0,30)</option><option value="B1">B1 (0,45)</option><option value="B2">B2 o superior (0,60)</option></select></label>
+<div class="sub"><span>Subtotal</span><span id="s-otr">0</span></div><div class="bar"><div id="b-otr"></div></div></section>
+
+<div class="total"><span>Total méritos (máx. 10)</span><span id="total">0,0000</span></div>
+
+<section style="margin-top:1rem"><h2>Estimación de la nota final</h2>
+<div class="note">Prueba 1: parte A (práctica) y B (tema), mínimo 2,5 cada una. Prueba 2: programación 30 % y unidad didáctica 70 %, mínimo 2,5 cada una. Ambas pruebas ≥ 5.</div>
+<label>Prueba 1 – Parte A<input type="number" step="0.01" min="0" max="10" id="p1a" value="0"></label>
+<label>Prueba 1 – Parte B<input type="number" step="0.01" min="0" max="10" id="p1b" value="0"></label>
+<label>Faltas de ortografía distintas (Anexo VII)<input type="number" min="0" id="faltas" value="0"></label>
+<label>Prueba 2 – Programación (incl. defensa)<input type="number" step="0.01" min="0" max="10" id="p2a" value="0"></label>
+<label>Prueba 2 – Unidad didáctica<input type="number" step="0.01" min="0" max="10" id="p2b" value="0"></label>
+<label>Penalizaciones Anexo VIII (programación)<input type="number" step="0.5" min="0" id="penProg" value="0"></label>
+<div class="res" id="final"></div></section>
+</main>
+<footer>Herramienta orientativa no oficial. Fuente: <a href="https://www.juntadeandalucia.es/boja/2026/38/c01/BOJA26-203801-00120-2586-01_00333808.pdf">BOJA nº 38 (25-02-2026)</a>. Comprueba siempre la baremación oficial.</footer>
+<script src="score.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = v => v.toFixed(4).replace('.', ',');
+const num = id => parseFloat($(id).value) || 0;
+function update() {
+  const f = {};
+  ['publicaEsp','publicaOtras','privadaMismo','privadaDistinto'].forEach(k => f[k] = num(k));
+  const form = { nota: num('nota'), escala4: $('escala').value === '4', doctorado: $('doctorado').value === '1', premioDoctorado: $('premioDoctorado').value === '1' };
+  ['masteres','titulos1ciclo','titulos2ciclo','musicaDanza','idiomasEOI','tsArtes','tsFP','tsDeportivo','idiomasAnexoVI'].forEach(k => form[k] = num(k));
+  const o = { competencia: $('competencia').value };
+  ['oposiciones','horasRecibidas','horasImpartidas','gruposTrabajo','coordinaciones','artisticos','deportivos'].forEach(k => o[k] = num(k));
+  const m = Baremo.meritos({ exp: f, form, otros: o });
+  [['exp','experiencia',5],['form','formacion',5],['otr','otros',2]].forEach(([id,key,max]) => {
+    $('s-'+id).textContent = fmt(m[key]) + ' / ' + max;
+    $('b-'+id).style.width = (m[key] / max * 100) + '%';
+  });
+  $('total').textContent = fmt(m.total);
+  const pen = Baremo.penalizacionOrtografia(num('faltas'));
+  const p1 = Baremo.prueba1(num('p1a'), num('p1b'), pen);
+  const p2 = Baremo.prueba2(num('p2a'), num('p2b'), num('penProg'));
+  const g = Baremo.global(p1, p2, m.total);
+  $('final').textContent = g.supera
+    ? `Oposición ${fmt(g.oposicion)} · Nota final ≈ ${fmt(g.global)} (2/3 oposición + 1/3 méritos)`
+    : `No se supera la oposición (cada parte ≥ 2,5 y cada prueba ≥ 5). Prueba 1: ${fmt(p1.nota)} · Prueba 2: ${fmt(p2.nota)}`;
+}
+document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', update));
+update();
+</script>
+</body></html>
