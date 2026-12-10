@@ -71,6 +71,7 @@ input[type=number],select{width:90px;padding:.35rem;border:1px solid #bbb;border
 select{width:auto}
 .bar{height:10px;background:#cbd5e1;border-radius:6px;overflow:hidden;margin:.4rem 0}
 .bar>div{height:100%;background:var(--g);width:0;transition:width .2s}
+.ym{display:flex;gap:.8rem;flex-shrink:0;white-space:nowrap;font-size:.8rem}.ym input{width:64px}
 .sub{font-weight:600;display:flex;justify-content:space-between}
 .total{position:sticky;bottom:0;background:var(--g);color:#fff;padding:.7rem 1rem;border-radius:10px;font-size:1.1rem;display:flex;justify-content:space-between;margin-bottom:1rem}
 .note{font-size:.8rem;color:var(--muted)}
@@ -131,11 +132,11 @@ footer{font-size:.75rem;color:var(--muted);padding:1rem;text-align:center}
 
 <div data-tab="0">
 <section id="exp"><h2>1. Experiencia docente previa <span class="note">(máx. 5)</span></h2>
-<div class="note">Meses totales. Máx. 5 años; no se acumulan servicios simultáneos. Se aplican primero los tramos mejor valorados.</div>
-<label>1.1 Especialidad del cuerpo, centros públicos (1,00/año)<input type="number" min="0" id="publicaEsp" value="0"></label>
-<label>1.3 Otras especialidades de otros cuerpos, centros públicos (0,50/año)<input type="number" min="0" id="publicaOtras" value="0"></label>
-<label>1.5 Mismo nivel educativo, otros centros (0,50/año)<input type="number" min="0" id="privadaMismo" value="0"></label>
-<label>1.7 Distinto nivel educativo, otros centros (0,25/año)<input type="number" min="0" id="privadaDistinto" value="0"></label>
+<div class="note">Indica años y meses. Máx. 5 años; no se acumulan servicios simultáneos. Se aplican primero los tramos mejor valorados.</div>
+<label>1.1 Especialidad del cuerpo, centros públicos (1,00/año)<span class="ym"><span><input type="number" min="0" id="publicaEsp-y" value="0" aria-label="Años"> años</span><span><input type="number" min="0" id="publicaEsp-m" value="0" aria-label="Meses"> meses</span></span></label>
+<label>1.3 Otras especialidades de otros cuerpos, centros públicos (0,50/año)<span class="ym"><span><input type="number" min="0" id="publicaOtras-y" value="0" aria-label="Años"> años</span><span><input type="number" min="0" id="publicaOtras-m" value="0" aria-label="Meses"> meses</span></span></label>
+<label>1.5 Mismo nivel educativo, otros centros (0,50/año)<span class="ym"><span><input type="number" min="0" id="privadaMismo-y" value="0" aria-label="Años"> años</span><span><input type="number" min="0" id="privadaMismo-m" value="0" aria-label="Meses"> meses</span></span></label>
+<label>1.7 Distinto nivel educativo, otros centros (0,25/año)<span class="ym"><span><input type="number" min="0" id="privadaDistinto-y" value="0" aria-label="Años"> años</span><span><input type="number" min="0" id="privadaDistinto-m" value="0" aria-label="Meses"> meses</span></span></label>
 <div class="sub"><span>Subtotal</span><span id="s-exp">0</span></div><div class="bar"><div id="b-exp"></div></div></section>
 </div>
 
@@ -206,7 +207,7 @@ let tab = 0;
 
 function update() {
   const f = {};
-  ['publicaEsp','publicaOtras','privadaMismo','privadaDistinto'].forEach(k => f[k] = num(k));
+  ['publicaEsp','publicaOtras','privadaMismo','privadaDistinto'].forEach(k => f[k] = num(k + '-y') * 12 + num(k + '-m'));
   const form = { nota: num('nota'), escala4: $('escala').value === '4', doctorado: $('doctorado').value === '1', premioDoctorado: $('premioDoctorado').value === '1' };
   ['masteres','titulos1ciclo','titulos2ciclo','musicaDanza','idiomasEOI','tsArtes','tsFP','tsDeportivo','idiomasAnexoVI'].forEach(k => form[k] = num(k));
   const o = { competencia: $('competencia').value };
